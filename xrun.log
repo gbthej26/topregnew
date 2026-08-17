@@ -1,0 +1,182 @@
+xrun(64): 20.09-s009: (c) Copyright 1995-2021 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	20.09-s009: Started on Aug 18, 2026 at 00:00:51 IST
+irun
+	-access +rwc
+	-f compile.f
+		tb_top_cdc.sv
+		top_async_fifo.sv
+		top_cdc_ndff.sv
+		top_cdc_pulse_sync.sv
+		top_register.sv
+		top_register_cdc.sv
+xrun: *W,NCEXDEP: Executable (irun) is deprecated. Use (xrun) instead.
+file: tb_top_cdc.sv
+	module worklib.tb_top_register_cdc:sv
+		errors: 0, warnings: 0
+module tb_top_register_cdc;
+                         |
+xmvlog: *W,RECOME (tb_top_cdc.sv,692|25): recompiling design unit worklib.tb_top_register_cdc:sv.
+	First compiled from line 4 of tb_top_cdc.sv.
+file: top_async_fifo.sv
+	module worklib.top_async_fifo:sv
+		errors: 0, warnings: 0
+file: top_cdc_ndff.sv
+	module worklib.top_cdc_ndff:sv
+		errors: 0, warnings: 0
+file: top_cdc_pulse_sync.sv
+	module worklib.top_cdc_pulse_sync:sv
+		errors: 0, warnings: 0
+file: top_register.sv
+	module worklib.top_register:sv
+		errors: 0, warnings: 0
+file: top_register_cdc.sv
+	module worklib.top_register_cdc:sv
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb_top_register_cdc
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.top_register:sv <0x363229d5>
+			streams:  20, words:  7845
+		worklib.top_async_fifo:sv <0x160123fc>
+			streams:  22, words:  7107
+		worklib.top_async_fifo:sv <0x7193e785>
+			streams:  22, words:  7555
+		worklib.top_cdc_ndff:sv <0x212fc66a>
+			streams:   3, words:   767
+		worklib.top_cdc_pulse_sync:sv <0x442a0e8c>
+			streams:   6, words:  1594
+		worklib.top_register_cdc:sv <0x0d68f58f>
+			streams:  43, words: 15760
+		worklib.tb_top_register_cdc:sv <0x55d6ee70>
+			streams:  27, words: 95371
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                11       6
+		Registers:             124      92
+		Scalar wires:           76       -
+		Vectored wires:         15       -
+		Always blocks:          37      21
+		Initial blocks:          6       6
+		Cont. assignments:      14      12
+		Pseudo assignments:     55      55
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_top_register_cdc:sv
+Loading snapshot worklib.tb_top_register_cdc:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /tools/cadence_march2021/XCELIUM2009/tools/xcelium/files/xmsimrc
+xcelium> run
+
+==============================================
+ RESET RELEASED
+==============================================
+
+==============================================
+ TEST 1 : APB WRITE CONTROL
+==============================================
+[112000] WRITE
+paddr   = 00
+pwdata  = 00000003
+pwrite  = 1
+psel    = 1
+penable = 1
+pready  = 1
+pslverr = 0
+pre_fetch_en       = 1
+mmu_timeout_enable = 1
+
+==============================================
+ TEST 2 : APB READ CONTROL
+==============================================
+[155000] READ
+paddr   = 00
+prdata  = 00000003
+pready  = 1
+pslverr = 0
+
+==============================================
+ TEST 3 : PTW TIMEOUT PULSE CDC
+==============================================
+[170000] SYS_CLK : ptw_timeout_event = 1
+[180000] SYS_CLK : ptw_timeout_event = 0
+
+==============================================
+ TEST 4 : INSTRUCTION PAGE FAULT CDC
+==============================================
+[290000] SYS_CLK : instr_page_fault = 1
+[300000] SYS_CLK : instr_page_fault = 0
+
+==============================================
+ TEST 5 : MEMORY PAGE FAULT CDC
+==============================================
+[400000] SYS_CLK : mem_page_fault = 1
+[410000] SYS_CLK : mem_page_fault = 0
+
+==============================================
+ TEST 6 : INSTRUCTION PERMISSION CDC
+==============================================
+[520000] SYS_CLK : instr_permission_fault = 1
+
+==============================================
+ TEST 7 : READ PERMISSION CDC
+==============================================
+[660000] SYS_CLK : read_permission_fault = 1
+
+==============================================
+ TEST 8 : WRITE PERMISSION CDC
+==============================================
+[800000] SYS_CLK : write_permission_fault = 1
+
+==============================================
+ TEST 9 : ADDRESS ERROR CDC
+==============================================
+[931000] SYS_CLK DATA:
+addr_error = 12345678
+[940000] SYS_CLK EVENT:
+mem_addr_decode_error = 1                 940
+
+==============================================
+ TEST 10 : READ ERROR ADDRESS
+==============================================
+[1135000] READ ERROR_ADDR
+paddr  = 18
+prdata = 12345678
+pready = 1
+pslverr = 0
+
+==============================================
+ TEST 11 : READ ADDRESS ERROR STATUS
+==============================================
+[1177000] READ ADDR_DECODE_ERR
+paddr  = 10
+prdata = 00000001
+pslverr = 0
+
+==============================================
+ TEST 12 : INSTRUCTION ERROR PC CDC
+==============================================
+[1190000] SYS_CLK DATA:
+captured_instr_error_pc = cafebabe
+[1200000] SYS_CLK EVENT:
+instr_mem_addr_decode_error = 1                1200
+
+==============================================
+ TEST 13 : READ INSTRUCTION ERROR PC
+==============================================
+[1387000] READ INSTR_ERROR_PC
+paddr  = 20
+prdata = cafebabe
+pslverr = 0
+
+==============================================
+ ALL APB + CDC TESTS COMPLETED
+==============================================
+Simulation complete via $finish(1) at time 1463 NS + 0
+./tb_top_cdc.sv:674         $finish;
+xcelium> exit
+TOOL:	xrun(64)	20.09-s009: Exiting on Aug 18, 2026 at 00:00:52 IST  (total: 00:00:01)

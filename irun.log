@@ -1,0 +1,13 @@
+irun(64): 15.20-s051: (c) Copyright 1995-2018 Cadence Design Systems, Inc.
+TOOL:	irun(64)	15.20-s051: Started on Aug 18, 2026 at 00:00:23 IST
+irun
+	-access +rwc
+	-f compile.f
+		tb_top_cdc.sv
+		top_asynff.sv
+		top_cdc_ndff.sv
+		top_cdc_pulse_sync.sv
+		top_register.sv
+		top_register_cdc.sv
+irun: *E,FILEMIS: Cannot find the provided file top_asynff.sv.
+TOOL:	irun(64)	15.20-s051: Exiting on Aug 18, 2026 at 00:00:23 IST  (total: 00:00:00)
